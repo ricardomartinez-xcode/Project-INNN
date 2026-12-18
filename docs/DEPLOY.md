@@ -11,3 +11,7 @@
 Para migrar, transferir o clonar el repositorio, autenticar la cuenta Cloudflare nueva y repetir el despliegue con un secreto nuevo. No versionar secretos ni identificadores privados. El modelo AI_MODEL es configurable y debe verificarse en la cuenta de destino.
 
 Pendiente: memoria persistente, herramientas autorizadas de Sheets y Drive, auditoría, límites de consumo y pruebas de integración.
+
+## Configuración de memoria y acceso
+
+Copiar también Memory.gs. Configurar ALLOWED_USERS (correos separados por comas), MEMORY_SHEET_ID (libro privado de memoria), DATA_SHEET_ID (libro de datos), READABLE_TABS (pestañas permitidas separadas por comas) y DATA_FOLDER_ID (carpeta autorizada). Crear Procedures con encabezados id, owner, title, instructions, updated. Desplegar como usuario que accede y verificar que Session.getActiveUser().getEmail() esté disponible; no habilitar acceso anónimo. No compartir el libro de memoria con usuarios que no deban ver todos los registros; para múltiples usuarios, validar el modelo de permisos antes de desplegar. La recuperación es léxica, no entrenamiento del modelo. Las herramientas de lectura todavía no están conectadas a un ciclo de llamadas del modelo. No introducir datos clínicos identificables.
